@@ -1,0 +1,5 @@
+<div class="vstack align-items-center mt-3 gap-4">
+    {% for post in posts %}
+        {% include 'BlogApp/component/postcard.html' with post=post %}
+    {% endfor %}
+</div>

@@ -1,0 +1,67 @@
+{% with request.resolver_match.url_name as url_name %}
+
+    <div class="container">
+        <header class="d-flex justify-content-around py-3">
+            <ul class="nav nav-pills">
+                <li class="nav-item">
+                    <a href="{% url 'BlogApp:index' %}"
+                       class="nav-link {% if url_name == 'index' %}active{% endif %}" aria-current="page">
+                        Home
+                    </a>
+                </li>
+                {% if user.is_authenticated %}
+
+                    <li class="nav-item">
+                        <a href="{% url 'BlogApp:profile-posts' %}"
+                           class="nav-link {% if url_name == 'profile-posts' %}active{% endif %}">
+                            My Posts
+                        </a>
+                    </li>
+                {% endif %}
+                <li class="nav-item"><a href="#" class="nav-link">FAQs</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">About</a></li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                {% if user.is_authenticated %}
+                    <p >welcome {{ user.username }}</p>
+
+
+
+                    <div class="dropdown">
+                      <button class="btn btn-secondary dropdown-toggle position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {% if user.notifications.count %}
+                                {{ user.notifications.count }}
+                            {% endif %}
+
+
+                            <span class="visually-hidden">unread messages</span>
+                        </span>
+                        <i class="bi bi-bell"></i>
+                      </button>
+                      <ul class="dropdown-menu">
+                            {% if user.notifications.count == 0 %}
+                                <li class="dropdown-item">you don't have any notifications</li>
+
+                            {% endif %}
+                          {% for notification in user.notifications.all %}
+                                <li class="dropdown-item">{{ notification.message }}</li>
+                          {% endfor %}
+                      </ul>
+                    </div>
+
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit"  class="btn btn-primary">Logout</button>
+                    </form>
+                {% else %}
+                    <a href='{% url 'login' %}' class="btn btn-outline-primary">Login</a>
+                    <a href='{% url 'register' %}' class="btn btn-primary">Sign-up</a>
+                {% endif %}
+
+            </div>
+
+        </header>
+    </div>
+{% endwith %}

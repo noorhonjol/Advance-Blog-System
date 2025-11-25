@@ -1,0 +1,29 @@
+<div class="card w-75">
+    <div class="card-header d-flex justify-content-between">
+        <p>
+            {{ post.title }}
+        </p>
+        <p>
+            {% if post.publish_date %}
+                published at - {{ post.publish_date }}
+            {% else %}
+                this post in draft
+            {% endif %}
+        </p>
+    </div>
+    <div class="card-body">
+
+        <h5 class="card-title">published by : {{post.author.username}}</h5>
+
+        <p class="card-text">{{ post.body }}</p>
+
+        <div>
+            <a href="{% url 'BlogApp:post_detail' post.slug %}" class="btn btn-primary">Go Details</a>
+
+            {% if user.id == post.author.id %}
+                <a class="btn btn-primary ms-2"  href="{% url 'BlogApp:edit_post' post.slug %}">Edit Post</a>
+            {% endif %}
+        </div>
+
+    </div>
+</div>

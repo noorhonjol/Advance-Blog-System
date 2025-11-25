@@ -1,0 +1,22 @@
+
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">user name</th>
+      <th scope="col">score</th>
+    </tr>
+  </thead>
+  <tbody>
+
+  {% for user in users %}
+
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{ user.user.username }}</td>
+      <td>{{ user.metrics_value }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
